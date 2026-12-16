@@ -1,0 +1,57 @@
+96254875 init start pid=5932
+96254875 regions=200 after 16 ms
+96254953 resolve_named UnityEntry attempt=0 hits=0
+96255031 resolve_named UnityEntry attempt=1 hits=0
+96255109 resolve_named UnityEntry attempt=2 hits=0
+96255171 resolve_named UnityEntry attempt=3 hits=0
+96255234 resolve_named UnityEntry attempt=4 hits=0
+96255328 resolve_named UnityEntry attempt=5 hits=0
+96255390 resolve_named UnityEntry attempt=6 hits=0
+96255468 resolve_named UnityEntry attempt=7 hits=0
+96255468 entry_class=0x0
+96256140 init start pid=5932
+96256171 regions=636 after 31 ms
+96256343 resolve_named UnityEntry attempt=0 hits=0
+96256500 resolve_named UnityEntry attempt=1 hits=0
+96256656 resolve_named UnityEntry attempt=2 hits=0
+96256828 resolve_named UnityEntry attempt=3 hits=0
+96256984 resolve_named UnityEntry attempt=4 hits=0
+96257140 resolve_named UnityEntry attempt=5 hits=0
+96257296 resolve_named UnityEntry attempt=6 hits=0
+96257453 resolve_named UnityEntry attempt=7 hits=0
+96257453 entry_class=0x0
+96259109 init start pid=5932
+96259125 regions=1225 after 16 ms
+96260187 resolve_named UnityEntry attempt=0 hits=6
+96261593 entry_class=0x2D2221BD480
+96262296 entry_inst=0x2D3F289DD80
+96263218 probe_class reject 0x2D270A591E0 name='BattleCharacterModel' fields=0x6C65646F count=14440 T=0 S=0 ['' '' '' '']
+96266734 probe_class reject 0x2D2220164A0 name='BattleCharacterModel' fields=0x0 count=107 T=0 S=0 ['' '' '' '']
+96266734 probe_class reject 0x2D270A591E0 name='BattleCharacterModel' fields=0x6C65646F count=14440 T=0 S=0 ['' '' '' '']
+96266734 probe_class reject 0x2D364ED48E0 name='BattleCharacterModel' fields=0x0 count=0 T=0 S=0 ['' '' '' '']
+96269265 probe_class reject 0x2D2220164A0 name='BattleCharacterModel' fields=0x0 count=107 T=0 S=0 ['' '' '' '']
+96269265 probe_class reject 0x2D270A591E0 name='BattleCharacterModel' fields=0x6C65646F count=14440 T=0 S=0 ['' '' '' '']
+96269265 probe_class reject 0x2D364ED48E0 name='BattleCharacterModel' fields=0x0 count=0 T=0 S=0 ['' '' '' '']
+96271765 probe_class reject 0x2D2220164A0 name='BattleCharacterModel' fields=0x0 count=107 T=0 S=0 ['' '' '' '']
+96271765 probe_class reject 0x2D270A591E0 name='BattleCharacterModel' fields=0x6C65646F count=14440 T=0 S=0 ['' '' '' '']
+96271765 probe_class reject 0x2D364ED48E0 name='BattleCharacterModel' fields=0x0 count=0 T=0 S=0 ['' '' '' '']
+96274750 probe_class reject 0x2D2220164A0 name='BattleCharacterModel' fields=0x0 count=107 T=0 S=0 ['' '' '' '']
+96274750 probe_class reject 0x2D270A591E0 name='BattleCharacterModel' fields=0x6C65646F count=14440 T=0 S=0 ['' '' '' '']
+96274750 probe_class reject 0x2D364ED48E0 name='BattleCharacterModel' fields=0x0 count=0 T=0 S=0 ['' '' '' '']
+96277343 probe_class reject 0x2D2220164A0 name='BattleCharacterModel' fields=0x0 count=107 T=0 S=0 ['' '' '' '']
+96277343 probe_class reject 0x2D270A591E0 name='BattleCharacterModel' fields=0x6C65646F count=14440 T=0 S=0 ['' '' '' '']
+96277343 probe_class reject 0x2D364ED48E0 name='BattleCharacterModel' fields=0x0 count=0 T=0 S=0 ['' '' '' '']
+96277656 init start pid=5932
+96277703 regions=2011 after 47 ms
+96290578 char=0x2D2220164A0 after 12922 ms
+96301687 entry_roots_class world=0x2D45EC87000 battle=0x2D454035F00 bm=0x2D45EDA6000 camera=0x2D4650E9070
+96301687 entry_roots=1 world=0x2D45EC87000 battle=0x2D454035F00 after 24031 ms
+96301687 world_class=0x2D221FCAB10 after 24031 ms
+96301687 world_instance=0x2D45EC87000 after 24031 ms
+96301703 instance_scan=22 after 24047 ms
+96301703 init done after 24047 ms
+96307031 init start pid=5932
+96307140 regions=2509 after 109 ms
+96309203 resolve_named UnityEntry attempt=0 hits=5
+96337296 entry_class=0x2D2221BD480
+96338671 entry_inst=0x0

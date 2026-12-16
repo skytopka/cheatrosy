@@ -1,0 +1,220 @@
+# Auto-generated from Nov 20, 2026 Rob Run IL2CPP dump & Sprite assets
+# Format: <png_filename> = <internal_id>
+# JP-7 - Factory Paint (field=Jp7S0, offset=0x8)
+jp_7_s_0.png = Jp7S0
+# JP-7 - Run Paint (field=Jp7S1, offset=0x10)
+jp_7_s_1.png = Jp7S1
+# JP-7 - Desert Paint (field=Jp7S2, offset=0x18)
+jp_7_s_2.png = Jp7S2
+# JP-7 - Gasoline Paint (field=Jp7S3, offset=0x20)
+jp_7_s_3.png = Jp7S3
+# JP-7 - Cutie Paint (field=Jp7S4, offset=0x28)
+jp_7_s_4.png = Jp7S4
+# JP-7 - Focus Paint (field=Jp7S5, offset=0x30)
+jp_7_s_5.png = Jp7S5
+# DP-9 - Factory Paint (field=Dp9S0, offset=0x38)
+dp_9_s_0.png = Dp9S0
+# DP-9 - Paint 1 (field=Dp9S1, offset=0x40)
+dp_9_s_1.png = Dp9S1
+# DP-9 - Flame Paint (field=Dp9S2, offset=0x48)
+dp_9_s_2.png = Dp9S2
+# DP-9 - Paint 3 (field=Dp9S3, offset=0x50)
+dp_9_s_3.png = Dp9S3
+# DP-9 - Paint 4 (field=Dp9S4, offset=0x58)
+dp_9_s_4.png = Dp9S4
+# DP-9 - Prototype Paint (field=Dp9S5, offset=0x60)
+dp_9_s_5.png = Dp9S5
+# DP-9 - Reckless Paint (field=Dp9S6, offset=0x68)
+dp_9_s_6.png = Dp9S6
+# DP-9 - Strike Paint (field=Dp9S7, offset=0x70)
+dp_9_s_7.png = Dp9S7
+# DP-9 - Makarov Paint (field=Dp9S8, offset=0x78)
+dp_9_s_8.png = Dp9S8
+# DP-9 - DIY Paint (field=Dp9S9, offset=0x80)
+dp_9_s_9.png = Dp9S9
+# DP-9 - Ichigeki Paint [NEW] (field=Dp9S10, offset=0x88)
+dp_9_s_10.png = Dp9S10
+# DP-9 - Nya Paint [NEW] (field=Dp9S12, offset=0x90)
+dp_9_s_12.png = Dp9S12
+# KL-545 - Factory Paint (field=Kl545S0, offset=0x98)
+kl_545_s_0.png = Kl545S0
+# M249 LMG - Factory Paint (field=LmgS0, offset=0xA0)
+lmg_s_0.png = LmgS0
+# KL-545 - Experience Paint (field=Kl545S2, offset=0xA8)
+kl_545_s_2.png = Kl545S2
+# KL-545 - Tropics Paint (field=Kl545S3, offset=0xB0)
+kl_545_s_3.png = Kl545S3
+# KL-545 - Overseer Paint (field=Kl545S4, offset=0xB8)
+kl_545_s_4.png = Kl545S4
+# KL-545 - Paint 5 (field=Kl545S5, offset=0xC0)
+kl_545_s_5.png = Kl545S5
+# KL-545 - Paint 6 (field=Kl545S6, offset=0xC8)
+kl_545_s_6.png = Kl545S6
+# KL-545 - Paint 7 (field=Kl545S7, offset=0xD0)
+kl_545_s_7.png = Kl545S7
+# KL-545 - Midas Paint (field=Kl545S8, offset=0xD8)
+kl_545_s_8.png = Kl545S8
+# KL-545 - Paint 9 (field=Kl545S9, offset=0xE0)
+kl_545_s_9.png = Kl545S9
+# KL-545 - Paint 10 (field=Kl545S10, offset=0xE8)
+kl_545_s_10.png = Kl545S10
+# KL-545 - Paint 11 (field=Kl545S11, offset=0xF0)
+kl_545_s_11.png = Kl545S11
+# KL-545 - Chameleon Paint (field=Kl545S12, offset=0xF8)
+kl_545_s_12.png = Kl545S12
+# KL-545 - Cuts Paint (field=Kl545S13, offset=0x100)
+kl_545_s_13.png = Kl545S13
+# KL-545 - Business Paint [NEW] (field=Kl545S14, offset=0x108)
+kl_545_s_14.png = Kl545S14
+# KL-545 - Limit Paint [NEW] (field=Kl545S15, offset=0x110)
+kl_545_s_15.png = Kl545S15
+# CB45 - Factory Paint (field=Cb45S0, offset=0x118)
+cb_45_s_0.png = Cb45S0
+# CB45 - Symphony Paint (field=Cb45S1, offset=0x120)
+cb_45_s_1.png = Cb45S1
+# CB45 - Paint 2 (field=Cb45S2, offset=0x128)
+cb_45_s_2.png = Cb45S2
+# CB45 - Ambition Paint (field=Cb45S3, offset=0x130)
+cb_45_s_3.png = Cb45S3
+# CB45 - Paint 4 (field=Cb45S4, offset=0x138)
+cb_45_s_4.png = Cb45S4
+# Harris 500 - Factory Paint (field=Harris500S0, offset=0x140)
+harris_500_s_0.png = Harris500S0
+# Harris 500 - Judge Paint (field=Harris500S1, offset=0x148)
+harris_500_s_1.png = Harris500S1
+# Harris 500 - Thunderstrike Paint (field=Harris500S2, offset=0x150)
+harris_500_s_2.png = Harris500S2
+# Harris 500 - Paint 3 (field=Harris500S3, offset=0x158)
+harris_500_s_3.png = Harris500S3
+# Harris 500 - Pharaoh Paint (field=Harris500S4, offset=0x160)
+harris_500_s_4.png = Harris500S4
+# Harris 500 - Polaris Paint (field=Harris500S5, offset=0x168)
+harris_500_s_5.png = Harris500S5
+# Harris 500 - Paws Paint [NEW] (field=Harris500S6, offset=0x170)
+harris_500_s_6.png = Harris500S6
+# RC 5.56 - Factory Paint (field=Rc556S0, offset=0x178)
+rc_556_s_0.png = Rc556S0
+# RC 5.56 - Stars and Stripes Paint (field=Rc556S1, offset=0x180)
+rc_556_s_1.png = Rc556S1
+# RC 5.56 - Shadow Paint (field=Rc556S2, offset=0x188)
+rc_556_s_2.png = Rc556S2
+# RC 5.56 - Paint 3 (field=Rc556S3, offset=0x190)
+rc_556_s_3.png = Rc556S3
+# RC 5.56 - Paint 4 (field=Rc556S4, offset=0x198)
+rc_556_s_4.png = Rc556S4
+# RC 5.56 - Arrow Paint (field=Rc556S5, offset=0x1A0)
+rc_556_s_5.png = Rc556S5
+# RC 5.56 - Paint 7 (field=Rc556S7, offset=0x1A8)
+rc_556_s_7.png = Rc556S7
+# RC 5.56 - Paint 6 (field=Rc556S6, offset=0x1B0)
+rc_556_s_6.png = Rc556S6
+# RC 5.56 - Acid Paint (field=Rc556S8, offset=0x1B8)
+rc_556_s_8.png = Rc556S8
+# Star-H - Factory Paint (field=StarhS0, offset=0x1C0)
+starh_s_0.png = StarhS0
+# SR Reaper - Factory Paint (field=SrReaperS0, offset=0x1C8)
+sr_reaper_s_0.png = SrReaperS0
+# SR Reaper - Paint 1 (field=SrReaperS1, offset=0x1D0)
+sr_reaper_s_1.png = SrReaperS1
+# SR Reaper - Paint 2 (field=SrReaperS2, offset=0x1D8)
+sr_reaper_s_2.png = SrReaperS2
+# SR Reaper - Paint 3 (field=SrReaperS3, offset=0x1E0)
+sr_reaper_s_3.png = SrReaperS3
+# SR Reaper - Endurance Paint (field=SrReaperS4, offset=0x1E8)
+sr_reaper_s_4.png = SrReaperS4
+# SR Reaper - Paint 5 (field=SrReaperS5, offset=0x1F0)
+sr_reaper_s_5.png = SrReaperS5
+# SR Reaper - Paint 6 (field=SrReaperS6, offset=0x1F8)
+sr_reaper_s_6.png = SrReaperS6
+# SR Reaper - Threshold Paint [NEW] (field=SrReaperS7, offset=0x200)
+sr_reaper_s_7.png = SrReaperS7
+# PDW90 - Factory Paint (field=Pdw90S0, offset=0x208)
+pdw_90_s_0.png = Pdw90S0
+# PDW90 - Rhyme Paint (field=Pdw90S1, offset=0x210)
+pdw_90_s_1.png = Pdw90S1
+# PDW90 - Stealth Paint (field=Pdw90S2, offset=0x218)
+pdw_90_s_2.png = Pdw90S2
+# PDW90 - Paint 3 (field=Pdw90S3, offset=0x220)
+pdw_90_s_3.png = Pdw90S3
+# PDW90 - Paint 4 (field=Pdw90S4, offset=0x228)
+pdw_90_s_4.png = Pdw90S4
+# PDW90 - Mineral Paint (field=Pdw90S5, offset=0x230)
+pdw_90_s_5.png = Pdw90S5
+# PDW90 - Paint 6 (field=Pdw90S6, offset=0x238)
+pdw_90_s_6.png = Pdw90S6
+# PDW90 - Mirage Paint (field=Pdw90S7, offset=0x240)
+pdw_90_s_7.png = Pdw90S7
+# AP Scalar - Factory Paint (field=ApScalarS0, offset=0x248)
+ap_scalar_s_0.png = ApScalarS0
+# AP Scalar - Predator Paint (field=ApScalarS1, offset=0x250)
+ap_scalar_s_1.png = ApScalarS1
+# AP Scalar - Era Paint (field=ApScalarS2, offset=0x258)
+ap_scalar_s_2.png = ApScalarS2
+# AP Scalar - Paint 3 (field=ApScalarS3, offset=0x260)
+ap_scalar_s_3.png = ApScalarS3
+# ORDR-12 - Factory Paint (field=Ordr12S0, offset=0x268)
+ordr_12_s_0.png = Ordr12S0
+# LBR44 - Factory Paint (field=Lbr44S0, offset=0x270)
+lbr_44_s_0.png = Lbr44S0
+# LBR44 - Atonement Paint (field=Lbr44S1, offset=0x278)
+lbr_44_s_1.png = Lbr44S1
+# LBR44 - Paint 2 (field=Lbr44S2, offset=0x280)
+lbr_44_s_2.png = Lbr44S2
+# LBR44 - Western Paint (field=Lbr44S3, offset=0x288)
+lbr_44_s_3.png = Lbr44S3
+# TAG-12k - Factory Paint (field=Tag12Ks0, offset=0x290)
+tag_12k_s_0.png = Tag12Ks0
+# TAG-12k - Toxic Paint (field=Tag12Ks1, offset=0x298)
+tag_12k_s_1.png = Tag12Ks1
+# TAG-12k - Pathogen Paint (field=Tag12Ks2, offset=0x2A0)
+tag_12k_s_2.png = Tag12Ks2
+# TAG-12k - Paint 3 (field=Tag12Ks3, offset=0x2A8)
+tag_12k_s_3.png = Tag12Ks3
+# TAG-12k - Paint 4 (field=Tag12Ks4, offset=0x2B0)
+tag_12k_s_4.png = Tag12Ks4
+# TAG-12k - Quick Sand Paint (field=Tag12Ks5, offset=0x2B8)
+tag_12k_s_5.png = Tag12Ks5
+# TAG-12k - Agent Paint (field=Tag12Ks6, offset=0x2C0)
+tag_12k_s_6.png = Tag12Ks6
+# TAG-12k - Paint 7 (field=Tag12Ks7, offset=0x2C8)
+tag_12k_s_7.png = Tag12Ks7
+# TAG-12k - Paint 8 (field=Tag12Ks8, offset=0x2D0)
+tag_12k_s_8.png = Tag12Ks8
+# DRM-14 - Factory Paint (field=Drm14S0, offset=0x2D8)
+drm_14_s_0.png = Drm14S0
+# DRM-14 - Paint 1 (field=Drm14S1, offset=0x2E0)
+drm_14_s_1.png = Drm14S1
+# DRM-14 - Cobra Paint (field=Drm14S2, offset=0x2E8)
+drm_14_s_2.png = Drm14S2
+# DRM-14 - Paint 3 (field=Drm14S3, offset=0x2F0)
+drm_14_s_3.png = Drm14S3
+# DRM-14 - Wolf Den Paint (field=Drm14S4, offset=0x2F8)
+drm_14_s_4.png = Drm14S4
+# DRM-14 - Paint 5 (field=Drm14S5, offset=0x300)
+drm_14_s_5.png = Drm14S5
+# DRM-14 - Garage Paint (field=Drm14S6, offset=0x308)
+drm_14_s_6.png = Drm14S6
+# MC-10 - Factory Paint (field=Mc10S0, offset=0x310)
+mc_10_s_0.png = Mc10S0
+# MC-10 - Paint 1 (field=Mc10S1, offset=0x318)
+mc_10_s_1.png = Mc10S1
+# MC-10 - Paint 2 (field=Mc10S2, offset=0x320)
+mc_10_s_2.png = Mc10S2
+# MC-10 - Flash Paint (field=Mc10S3, offset=0x328)
+mc_10_s_3.png = Mc10S3
+# MC-10 - Paint 4 (field=Mc10S4, offset=0x330)
+mc_10_s_4.png = Mc10S4
+# MC-10 - Paint 5 (field=Mc10S5, offset=0x338)
+mc_10_s_5.png = Mc10S5
+# MC-10 - Prism Paint (field=Mc10S6, offset=0x340)
+mc_10_s_6.png = Mc10S6
+# MC-10 - Pungent Paint (field=Mc10S7, offset=0x348)
+mc_10_s_7.png = Mc10S7
+# MC-10 - Rensha Paint [NEW] (field=Mc10S8, offset=0x350)
+mc_10_s_8.png = Mc10S8
+# MC-10 - Paint 9 [NEW] (field=Mc10S9, offset=0x358)
+mc_10_s_9.png = Mc10S9
+# Vulture 50 - Factory Paint (field=VultureS0, offset=0x360)
+vulture_50_s_0.png = VultureS0
+# Vulture 50 - Laguna Paint (field=VultureS3, offset=0x368)
+vulture_50_s_3.png = VultureS3

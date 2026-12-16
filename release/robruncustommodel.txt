@@ -1,0 +1,194 @@
+1. Hide the Original Player Model
+
+The game has visibility counters that can hide the original character.
+
+cpp:
+CharacterClientModel.VisibleModel = 0x98;
+BattleCharacterVisibleModel.HideCharacterCameraDistanceCounter = 0x10;
+BattleCharacterVisibleModel.HideCharacterArrestedCounter = 0x14;
+
+Example:
+
+cpp:
+uintptr_t visibleModel = ReadMemory<uintptr_t>(
+    characterClientModel + 0x98
+);
+ 
+int originalCounter = ReadMemory<int>(
+    visibleModel + 0x10
+);
+ 
+WriteMemory<int>(visibleModel + 0x10, 1);
+
+This uses the game's existing visibility system rather than modifying the original mesh.
+
+Save the original counter value and restore it when disabling the custom model. The offsets are version-dependent.
+
+2. Prepare Your Custom FBX Model
+
+Import your custom character into Blender and rig it to a compatible humanoid skeleton.
+
+Export the following data:
+Vertex positions and normals
+UV coordinates and triangle indices
+Bone indices and skinning weights
+Skeleton hierarchy and inverse bind matrices
+
+Example vertex structure:
+
+cpp:
+struct ModelVertex {
+    float position[3];
+    float normal[3];
+    float uv[2];
+    uint8_t boneIndices[4];
+    float boneWeights[4];
+};
+
+The custom model must match the game's skeleton coordinate system, bone mapping, and bind pose.
+
+3. Capture Player Bones and Camera Data
+
+Read the player's world position, rotation, current skeletal transforms, and camera information.
+
+Example structures:
+
+cpp:
+struct BoneMatrix {
+    float m[12];
+};
+ 
+struct CameraData {
+    float position[3];
+    float right[3];
+    float up[3];
+    float forward[3];
+    float tanHalfFov;
+};
+
+For each bone, calculate the skinning transformation:
+
+cpp:
+skinMatrix[i] =
+    currentBoneWorld[i] * inverseBindMatrix[i];
+
+This example assumes a compatible matrix convention. Adjust the multiplication order if your renderer uses a different convention.
+
+4. Create the External DirectX 11 Renderer
+
+Upload the custom model's vertices and triangle indices into GPU buffers once.
+
+cpp:
+int model = CreateCustomModel(
+    vertices,
+    vertexCount,
+    indices,
+    triangleCount
+);
+
+Then render the model every frame using the player's current bone matrices.
+
+cpp:
+void DrawCustomPlayerModel(
+    int model,
+    const float* boneMatrices,
+    int boneCount,
+    const float* position,
+    uint32_t color
+) {
+    DrawSkinnedModel(
+        model,
+        boneMatrices,
+        boneCount,
+        position,
+        color
+    );
+}
+
+`CreateCustomModel()` creates the GPU vertex and index buffers.
+
+`DrawSkinnedModel()` uploads the bone palette, applies the camera transformation, and submits the mesh to DirectX 11.
+
+These are example function names, not built-in game functions.
+
+5. Implement GPU Skeletal Animation
+
+Use a vertex shader to transform each vertex using its bone indices and weights.
+
+hlsl:
+float4 SkinVertex(
+    float3 position,
+    uint4 indices,
+    float4 weights
+) {
+    float4 result = 0;
+    float4 vertex = float4(position, 1);
+ 
+    for (uint i = 0; i < 4; i++) {
+        result += mul(
+            boneMatrices[indices[i]],
+            vertex
+        ) * weights[i];
+    }
+ 
+    return result;
+}
+
+The vertex shader should also transform the skinned position into clip space using the camera's view-projection matrix.
+
+This makes the custom character follow the original player's skeletal animations.
+
+6. Render the Custom Model Every Frame
+
+Example rendering loop:
+
+cpp:
+void RenderCustomModels() {
+    CameraData camera = GetGameCamera();
+ 
+    SetRenderCamera(camera);
+ 
+    for (auto& player : GetPlayers()) {
+        if (!player.skeletonValid)
+            continue;
+ 
+        UpdateBoneMatrices(player);
+ 
+        DrawCustomPlayerModel(
+            player.model,
+            player.boneMatrices,
+            player.boneCount,
+            player.position,
+            0xFFFFFFFF
+        );
+    }
+ 
+    PresentOverlay();
+}
+
+The renderer should also validate bone matrices, handle camera synchronization, and implement depth testing or occlusion to prevent models from appearing through walls.
+
+How It Works
+
+Code:
+Original Player
+      |
+      v
+Hide Original Mesh
+      |
+      v
+Read Player Bone Matrices
+      |
+      v
+Apply Skeletal Skinning
+      |
+      v
+Transform Using Camera Data
+      |
+      v
+Render Custom FBX Through D3D11
+Important: This is not a real Unity model replacement. The original character still handles animations, physics, collisions, and hitboxes. Only the visual model changes in the external overlay.
+
+The code demonstrates the architecture, not a complete drop-in implementation. Memory access, FBX conversion, bone mapping, shaders, and the DirectX renderer must be implemented separately.
+
+No Unity rendering calls. No asset replacement. Just external skeletal rendering.

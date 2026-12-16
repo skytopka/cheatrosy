@@ -1,0 +1,66 @@
+# Auto-generated from Nov 20, 2026 Rob Run IL2CPP dump & Sprite assets
+# Format: <png_filename> = <internal_id>
+# Classic Sporty (field=Body2Type1Paint1, offset=0x8)
+body_2_type_1_paint_1.png = Body2Type1Paint1
+# Bucks Sporty (field=Body2Type1Paint2, offset=0x10)
+body_2_type_1_paint_2.png = Body2Type1Paint2
+# Rust Sporty (field=Body2Type1Paint3, offset=0x18)
+body_2_type_1_paint_3.png = Body2Type1Paint3
+# Smoke Sporty (field=Body2Type1Paint4, offset=0x20)
+body_2_type_1_paint_4.png = Body2Type1Paint4
+# AKINA Sporty (field=Body3Type1Paint2, offset=0x30)
+body_3_type_1_paint_2.png = Body3Type1Paint2
+# Wolf Sporty (field=Body3Type1Paint3, offset=0x38)
+body_3_type_1_paint_3.png = Body3Type1Paint3
+# Energy Sporty (field=Body3Type1Paint4, offset=0x40)
+body_3_type_1_paint_4.png = Body3Type1Paint4
+# New Chapter (field=Body5Type1Paint1, offset=0x48)
+body_5_type_1_paint_1.png = Body5Type1Paint1
+# Apex (field=Body12Type1Paint1, offset=0x118)
+body_12_type_1_paint_1.png = Body12Type1Paint1
+# Hornet Cook (field=Body16Type1Paint1, offset=0x168)
+body_16_type_1_paint_1.png = Body16Type1Paint1
+# Sky Cook (field=Body16Type1Paint2, offset=0x170)
+body_16_type_1_paint_2.png = Body16Type1Paint2
+# Sea Cook (field=Body16Type1Paint3, offset=0x178)
+body_16_type_1_paint_3.png = Body16Type1Paint3
+# Noise Street (field=Body18Type1Paint1, offset=0x190)
+body_18_type_1_paint_1.png = Body18Type1Paint1
+# Tone Street (field=Body18Type1Paint2, offset=0x198)
+body_18_type_1_paint_2.png = Body18Type1Paint2
+# Heat Street (field=Body18Type1Paint3, offset=0x1A0)
+body_18_type_1_paint_3.png = Body18Type1Paint3
+# Angle Street (field=Body18Type1Paint4, offset=0x1A8)
+body_18_type_1_paint_4.png = Body18Type1Paint4
+# Shadow Freedom (field=Body19Type1Paint1, offset=0x1B0)
+body_19_type_1_paint_1.png = Body19Type1Paint1
+# Hail Freedom (field=Body19Type1Paint2, offset=0x1B8)
+body_19_type_1_paint_2.png = Body19Type1Paint2
+# Outfit 22 - V3 [NEW] (field=Body22Type2Paint2, offset=0x1F0)
+body_22_type_2_paint_2.png = Body22Type2Paint2
+# Farmer Country (field=Body24Type1Paint1, offset=0x210)
+body_24_type_1_paint_1.png = Body24Type1Paint1
+# Hunter Country (field=Body24Type1Paint2, offset=0x218)
+body_24_type_1_paint_2.png = Body24Type1Paint2
+# Lumberjack Country (field=Body24Type1Paint3, offset=0x220)
+body_24_type_1_paint_3.png = Body24Type1Paint3
+# Sinner (field=Body28Type1Paint1, offset=0x248)
+body_28_type_1_paint_1.png = Body28Type1Paint1
+# Snow Cartel (field=Body30Type1Paint1, offset=0x258)
+body_30_type_1_paint_1.png = Body30Type1Paint1
+# Sea Cartel (field=Body30Type1Paint2, offset=0x260)
+body_30_type_1_paint_2.png = Body30Type1Paint2
+# Drive Retreat (field=Body31Type1Paint1, offset=0x268)
+body_31_type_1_paint_1.png = Body31Type1Paint1
+# Style Retreat (field=Body31Type2Paint1, offset=0x270)
+body_31_type_2_paint_1.png = Body31Type2Paint1
+# Power (field=Body33Type2Paint1, offset=0x288)
+body_33_type_2_paint_1.png = Body33Type2Paint1
+# Sports Jacket (field=Body42Type1Paint1, offset=0x2B8)
+body_42_type_1_paint_1.png = Body42Type1Paint1
+# Black Sports Jacket (field=Body42Type1Paint2, offset=0x2C8)
+body_42_type_1_paint_2.png = Body42Type1Paint2
+# Blue Sports Jacket (field=Body42Type1Paint3, offset=0x2C0)
+body_42_type_1_paint_3.png = Body42Type1Paint3
+# Outfit 46 (field=Body46Type1Paint1, offset=0x2D0)
+body_46_type_1_paint_1.png = Body46Type1Paint1

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7C4E9A21-6B18-4F0D-9C33-1A2B3C4D5E6F}</ProjectGuid>
+    <RootNamespace>cheat</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>cheat</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\out\</OutDir>
+    <IntDir>$(ProjectDir)int\</IntDir>
+    <TargetName>main</TargetName>
+    <IncludePath>$(ProjectDir);$(ProjectDir)vendor;$(ProjectDir)vendor\imgui;$(ProjectDir)vendor\freetype\include;$(ProjectDir)..\driver\shared;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)vendor\freetype\lib\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <IntrinsicFunctions>false</IntrinsicFunctions>
+      <DebugInformationFormat>None</DebugInformationFormat>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
+      <EnableCOMDATFolding>false</EnableCOMDATFolding>
+      <OptimizeReferences>false</OptimizeReferences>
+      <AdditionalDependencies>d3d9.lib;windowscodecs.lib;dwmapi.lib;winmm.lib;psapi.lib;freetype.lib;cabinet.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="comm-init\comm_init.cpp" />
+    <ClCompile Include="drv-wait\drv_wait.cpp" />
+    <ClCompile Include="drv-wait-idle\drv_wait_idle.cpp" />
+    <ClCompile Include="driver-connect\driver_connect.cpp" />
+    <ClCompile Include="driver-set-target\driver_set_target.cpp" />
+    <ClCompile Include="driver-get-base\driver_get_base.cpp" />
+    <ClCompile Include="driver-read\driver_read.cpp" />
+    <ClCompile Include="driver-read-scatter\driver_read_scatter.cpp" />
+    <ClCompile Include="driver-write\driver_write.cpp" />
+    <ClCompile Include="driver-alloc\driver_alloc.cpp" />
+    <ClCompile Include="driver-disconnect\driver_disconnect.cpp" />
+    <ClCompile Include="find-game\find_game.cpp" />
+    <ClCompile Include="esp-cache\esp_cache.cpp" />
+    <ClCompile Include="esp-draw\esp_draw.cpp" />
+    <ClCompile Include="flag-read\flag_read.cpp" />
+    <ClCompile Include="flag-draw\flag_draw.cpp" />
+    <ClCompile Include="radar-draw\radar_draw.cpp" />
+    <ClCompile Include="arrow-draw\arrow_draw.cpp" />
+    <ClCompile Include="esp-snap-put\esp_snap_put.cpp" />
+    <ClCompile Include="esp-cam-put\esp_cam_put.cpp" />
+    <ClCompile Include="esp-snap-get\esp_snap_get.cpp" />
+    <ClCompile Include="esp-cam-get\esp_cam_get.cpp" />
+    <ClCompile Include="cam-fresh\cam_fresh.cpp" />
+    <ClCompile Include="offsets-load\offsets_load.cpp" />
+    <ClCompile Include="cfg-io\cfg_io.cpp" />
+    <ClCompile Include="gui\pages\cfg-page\cfg_page.cpp" />
+    <ClCompile Include="gui\pages\screen-page\screen_page.cpp" />
+    <ClCompile Include="esp-project\esp_project.cpp" />
+    <ClCompile Include="esp-camera\esp_camera.cpp" />
+    <ClCompile Include="esp-reader\esp_reader.cpp" />
+    <ClCompile Include="esp-resolver\esp_resolver.cpp" />
+    <ClCompile Include="dict-find\dict_find.cpp" />
+    <ClCompile Include="diag-hitch\diag_hitch.cpp" />
+    <ClCompile Include="chain-read\chain_read.cpp" />
+    <ClCompile Include="unpack-slot\unpack_slot.cpp" />
+    <ClCompile Include="item-desc\item_desc.cpp" />
+    <ClCompile Include="item-price\item_price.cpp" />
+    <ClCompile Include="load-loot-font\load_loot_font.cpp" />
+    <ClCompile Include="load-flag-font\load_flag_font.cpp" />
+    <ClCompile Include="world-snap-put\world_snap_put.cpp" />
+    <ClCompile Include="world-snap-get\world_snap_get.cpp" />
+    <ClCompile Include="world-read\world_read.cpp" />
+    <ClCompile Include="place-watch\place_watch.cpp" />
+    <ClCompile Include="dict-scan\dict_scan.cpp" />
+    <ClCompile Include="dict-head\dict_head.cpp" />
+    <ClCompile Include="str-read\str_read.cpp" />
+    <ClCompile Include="id-text\id_text.cpp" />
+    <ClCompile Include="inv-open\inv_open.cpp" />
+    <ClCompile Include="inv-read\inv_read.cpp" />
+    <ClCompile Include="loot-item\loot_item.cpp" />
+    <ClCompile Include="world-scan\world_scan.cpp" />
+    <ClCompile Include="world-locate\world_locate.cpp" />
+    <ClCompile Include="world-state\world_state.cpp" />
+    <ClCompile Include="world-inv\world_inv.cpp" />
+    <ClCompile Include="world-publish\world_publish.cpp" />
+    <ClCompile Include="world-probe\world_probe.cpp" />
+    <ClCompile Include="text-width\text_width.cpp" />
+    <ClCompile Include="price-fmt\price_fmt.cpp" />
+    <ClCompile Include="world-color\world_color.cpp" />
+    <ClCompile Include="world-interp\world_interp.cpp" />
+    <ClCompile Include="world-plan\world_plan.cpp" />
+    <ClCompile Include="world-label\world_label.cpp" />
+    <ClCompile Include="world-cfg-def\world_cfg_def.cpp" />
+    <ClCompile Include="world-cfg-put\world_cfg_put.cpp" />
+    <ClCompile Include="world-cfg-get\world_cfg_get.cpp" />
+    <ClCompile Include="aim-write\aim_write.cpp" />
+    <ClCompile Include="fly-move\fly_move.cpp" />
+    <ClCompile Include="aim-bone\aim_bone.cpp" />
+    <ClCompile Include="aim-bone-get\aim_bone_get.cpp" />
+    <ClCompile Include="aim-part\aim_part.cpp" />
+    <ClCompile Include="aim-part-get\aim_part_get.cpp" />
+    <MASM Include="spread-entry\spread_entry.asm" />
+    <MASM Include="spread-mul\spread_mul.asm" />
+    <ClCompile Include="spread-pcg\spread_pcg.cpp" />
+    <ClCompile Include="spread-final\spread_final.cpp" />
+    <ClCompile Include="spread-read\spread_read.cpp" />
+    <ClCompile Include="aim-solve\aim_solve.cpp" />
+    <ClCompile Include="no-recoil\no_recoil.cpp" />
+    <ClCompile Include="world-draw\world_draw.cpp" />
+    <ClCompile Include="item-icon\item_icon.cpp" />
+    <ClCompile Include="game-window\game_window.cpp" />
+    <ClCompile Include="wnd-proc\wnd_proc.cpp" />
+    <ClCompile Include="gui\gui.cpp" />
+    <ClCompile Include="gui\lazy\lazy.cpp" />
+    <ClCompile Include="gui\pages\esp-players\esp_players.cpp" />
+    <ClCompile Include="gui\pages\world-objects\world_objects.cpp" />
+    <ClCompile Include="gui\pages\world-filters\world_filters.cpp" />
+    <ClCompile Include="gui\pages\world-display\world_display.cpp" />
+    <ClCompile Include="gui\pages\aim-tab\aim_tab.cpp" />
+    <ClCompile Include="gui\preview.cpp" />
+    <ClCompile Include="gui\state\state.cpp" />
+    <ClCompile Include="gui\drag\anim-x\drag_anim_x.cpp" />
+    <ClCompile Include="gui\drag\anim-y\drag_anim_y.cpp" />
+    <ClCompile Include="gui\drag\apply-link\apply_link.cpp" />
+    <ClCompile Include="gui\drag\mouse\drag_mouse.cpp" />
+    <ClCompile Include="gui\drag\order\drag_order.cpp" />
+    <ClCompile Include="gui\drag\put-at\put_at.cpp" />
+    <ClCompile Include="gui\drag\resize\resize.cpp" />
+    <ClCompile Include="gui\drag\take-out\take_out.cpp" />
+    <ClCompile Include="gui\drag\layout\drag-layout\drag_layout.cpp" />
+    <ClCompile Include="gui\drag\layout\place\place.cpp" />
+    <ClCompile Include="gui\esp-window\esp_window.cpp" />
+    <ClCompile Include="gui\keybinds\keybinds.cpp" />
+    <ClCompile Include="gui\watermark\watermark.cpp" />
+    <ClCompile Include="gui\widgets\block\block.cpp" />
+    <ClCompile Include="gui\widgets\checkbox\checkbox.cpp" />
+    <ClCompile Include="gui\widgets\outlined\outlined.cpp" />
+    <ClCompile Include="gui\widgets\tween\tween.cpp" />
+    <ClCompile Include="gui\widgets\fade\fade_vtx.cpp" />
+    <ClCompile Include="gui\widgets\drop\drop2.cpp" />
+    <ClCompile Include="gui\widgets\color\color_swatch.cpp" />
+    <ClCompile Include="gui\widgets\color-u32\color_swatch_u32.cpp" />
+    <ClCompile Include="gui\widgets\slider\slider_int.cpp" />
+    <ClCompile Include="gui\widgets\slider-float\slider_float.cpp" />
+    <ClCompile Include="gui\widgets\slider-span\slider_span.cpp" />
+    <ClCompile Include="gui\widgets\check-int\check_int.cpp" />    <ClCompile Include="gui\widgets\child\child-fn\child_fn.cpp" />
+    <ClCompile Include="gui\widgets\child\row\row.cpp" />
+    <ClCompile Include="gui\widgets\fill\fill-fn\fill_fn.cpp" />
+    <ClCompile Include="gui\widgets\fill\mix\mix.cpp" />
+    <ClCompile Include="gui\widgets\tabs\tabs.cpp" />
+    <ClCompile Include="run-overlay\run_overlay.cpp" />
+    <ClCompile Include="dx9-init\dx9_init.cpp" />
+    <ClCompile Include="dx9-reset\dx9_reset.cpp" />
+    <ClCompile Include="dx9-shutdown\dx9_shutdown.cpp" />
+    <ClCompile Include="frame-pace\frame_pace.cpp" />
+    <ClCompile Include="main\main.cpp" />
+    <ClCompile Include="font\add-mem\add_mem.cpp" />
+    <ClCompile Include="font\load-font\load_font.cpp" />
+    <ClCompile Include="vendor\imgui\imgui.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_draw.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_tables.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="vendor\imgui\backends\imgui_impl_dx9.cpp" />
+    <ClCompile Include="vendor\imgui\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="vendor\imgui\misc\imgui_freetype.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="comm-init\comm_init.h" />
+    <ClInclude Include="drv-wait\drv_wait.h" />
+    <ClInclude Include="driver-connect\driver_connect.h" />
+    <ClInclude Include="driver-set-target\driver_set_target.h" />
+    <ClInclude Include="driver-get-base\driver_get_base.h" />
+    <ClInclude Include="driver-read\driver_read.h" />
+    <ClInclude Include="driver-read-scatter\driver_read_scatter.h" />
+    <ClInclude Include="driver-write\driver_write.h" />
+    <ClInclude Include="driver-alloc\driver_alloc.h" />
+    <ClInclude Include="aim-write\aim_write.h" />
+    <ClInclude Include="fly-move\fly_move.h" />
+    <ClInclude Include="aim-bone\aim_bone.h" />
+    <ClInclude Include="aim-bone-get\aim_bone_get.h" />
+    <ClInclude Include="spread-pcg\spread_pcg.h" />
+    <ClInclude Include="spread-final\spread_final.h" />
+    <ClInclude Include="spread-read\spread_read.h" />
+    <ClInclude Include="aim-solve\aim_solve.h" />
+    <ClInclude Include="no-recoil\no_recoil.h" />
+    <ClInclude Include="driver-disconnect\driver_disconnect.h" />
+    <ClInclude Include="find-game\find_game.h" />
+    <ClInclude Include="esp-cache\esp_cache.h" />
+    <ClInclude Include="esp-draw\esp_draw.h" />
+    <ClInclude Include="esp-snap-put\esp_snap_put.h" />
+    <ClInclude Include="esp-cam-put\esp_cam_put.h" />
+    <ClInclude Include="esp-snap-get\esp_snap_get.h" />
+    <ClInclude Include="esp-cam-get\esp_cam_get.h" />
+    <ClInclude Include="cam-fresh\cam_fresh.h" />
+    <ClInclude Include="offsets-load\offsets_load.h" />
+    <ClInclude Include="esp-project\esp_project.h" />
+    <ClInclude Include="esp-camera\esp_camera.h" />
+    <ClInclude Include="esp-reader\esp_reader.h" />
+    <ClInclude Include="esp-resolver\esp_resolver.h" />
+    <ClInclude Include="dict-find\dict_find.h" />
+    <ClInclude Include="item-icon\item_icon.h" />
+    <ClInclude Include="game-window\game_window.h" />
+    <ClInclude Include="wnd-proc\wnd_proc.h" />
+    <ClInclude Include="gui\gui.h" />
+    <ClInclude Include="run-overlay\run_overlay.h" />
+    <ClInclude Include="dx9-init\dx9_init.h" />
+    <ClInclude Include="dx9-reset\dx9_reset.h" />
+    <ClInclude Include="dx9-shutdown\dx9_shutdown.h" />
+    <ClInclude Include="frame-pace\frame_pace.h" />
+    <ClInclude Include="vendor\imgui\backends\imgui_impl_dx9.h" />
+    <ClInclude Include="main\main.h" />
+    <ClInclude Include="font\add-mem\add_mem.h" />
+    <ClInclude Include="font\load-font\load_font.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="embed.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  </ImportGroup>
+</Project>

@@ -1,0 +1,1100 @@
+
+Code:
+
+    #include <Windows.h>
+    #include <algorithm>
+    #include <atomic>
+    #include <cstdint>
+    #include <cstring>
+    #include <memory>
+    #include <string>
+    #include <vector>
+     
+    struct SkinCatalogEntry {
+        uint64_t description = 0;
+        char id[96] = {};
+    };
+     
+    enum SkinCategory : int {
+        SKIN_OUTFIT = 0,
+        SKIN_HAIR,
+        SKIN_HEAD,
+        SKIN_BEARD,
+        SKIN_MARKS,
+        SKIN_BAG,
+        SKIN_MASK,
+        SKIN_KEYCHAIN,
+        SKIN_TATTOO,
+        SKIN_HAIR_COLOR,
+        SKIN_SKIN_COLOR,
+        SKIN_EYE_COLOR,
+        SKIN_MAKEUP,
+        SKIN_WEAPON,
+        SKIN_CATEGORY_COUNT
+    };
+     
+    struct SkinCategorySpec {
+        const char* label;
+        const char* male_type;
+        const char* female_type;
+     
+        uint64_t male_typeinfo_rva;
+        uint64_t female_typeinfo_rva;
+     
+        uint16_t male_temporary_offset;
+        uint16_t female_temporary_offset;
+    };
+     
+    /*
+        ROB RUN build 26807668.
+     
+        TypeInfo RVAs come from the generated <Category>Descriptions.get_Enum
+        functions. Temporary offsets are fields in CharacterTemporaryModel.
+    */
+    static const SkinCategorySpec SKIN_CATEGORIES[SKIN_CATEGORY_COUNT] = {
+        { "Outfit",     "CharacterBodyDescription",      "CharacterFBodyDescription",      0x81AF390, 0x81B7038, 0x38,  0xB0  },
+        { "Hair",       "CharacterHairDescription",      "CharacterFHairDescription",      0x81B9AD8, 0x81B74F8, 0x40,  0xB8  },
+        { "Head",       "CharacterHeadDescription",      "CharacterFHeadDescription",      0x81BA2B8, 0x81B7820, 0x48,  0xC0  },
+        { "Beard",      "CharacterBeardDescription",     "CharacterBeardDescription",       0x81AEBA8, 0x81AEBA8, 0x30,  0x30  },
+        { "Face Marks", "CharacterMarkDescription",      "CharacterFMarkDescription",      0x81BF010, 0x81B84C0, 0x98,  0x118 },
+        { "Bag",        "CharacterBagDescription",       "CharacterBagDescription",         0x81AE6F0, 0x81AE6F0, 0x80,  0xE8  },
+        { "Mask",       "CharacterMaskDescription",      "CharacterMaskDescription",        0x81BF338, 0x81BF338, 0x88,  0xF0  },
+        { "Keychain",   "CharacterKeychainDescription",  "CharacterKeychainDescription",    0x81BD860, 0x81BD860, 0xA0,  0x120 },
+        { "Tattoo",     "TattooDescription",             "TattooDescription",               0x8189860, 0x8189860, 0xA8,  0x128 },
+        { "Hair Color", "CharacterHairColorDescription", "CharacterHairColorDescription",   0x81B97B0, 0x81B97B0, 0x50,  0xC8  },
+        { "Skin Color", "CharacterSkinColorDescription", "CharacterSkinColorDescription",   0x81C5348, 0x81C5348, 0x78,  0xE0  },
+        { "Eye Color",  "CharacterEyeColorDescription",  "CharacterEyeColorDescription",    0x81B6D10, 0x81B6D10, 0x90,  0xF8  },
+        { "Makeup",     "CharacterFMakeupDescription",   "CharacterFMakeupDescription",     0x81B7B48, 0x81B7B48, 0x100, 0x100 },
+        { "Weapon",     "WeaponSkinDescription",         "WeaponSkinDescription",           0x8221050, 0x8221050, 0,     0     }
+    };
+     
+    struct SkinCatalog {
+        std::vector<SkinCatalogEntry> entries;
+        uint64_t enum_object = 0;
+        int category = 0;
+        int female = 0;
+    };
+     
+    static std::shared_ptr<const SkinCatalog> g_skin_catalog;
+    static std::atomic<uint64_t> g_selected_skin[SKIN_CATEGORY_COUNT] = {};
+
+Code:
+
+    static bool managed_id_string(
+        uint64_t object,
+        char* output,
+        size_t output_size
+    ) {
+        if (!output || output_size < 2)
+            return false;
+     
+        output[0] = '\0';
+     
+        // IdentifiedDescription.Id
+        const uint64_t managed_string =
+            sane_ptr(object) ? r_u64(object + 0x10) : 0;
+     
+        const int32_t length =
+            sane_ptr(managed_string)
+                ? static_cast<int32_t>(r_u32(managed_string + 0x10))
+                : 0;
+     
+        if (length <= 0 || length > 96)
+            return false;
+     
+        wchar_t wide[97] = {};
+     
+        if (!rr::rd(
+                g_pid,
+                managed_string + 0x14,
+                wide,
+                static_cast<size_t>(length) * sizeof(wchar_t)))
+            return false;
+     
+        const int written = WideCharToMultiByte(
+            CP_UTF8,
+            0,
+            wide,
+            length,
+            output,
+            static_cast<int>(output_size) - 1,
+            nullptr,
+            nullptr
+        );
+     
+        if (written <= 0)
+            return false;
+     
+        output[written] = '\0';
+        return true;
+    }
+     
+    static uint64_t skin_character_temporary(bool require_active = true) {
+        if (!u_is(g_cached_game, "Game"))
+            return 0;
+     
+        const uint64_t game_model =
+            r_u64(g_cached_game + RR_OFF_GAME_MODEL);
+     
+        const uint64_t global_model =
+            sane_ptr(game_model) ? r_u64(game_model + 0x30) : 0;
+     
+        if (!u_is(global_model, "GlobalModel"))
+            return 0;
+     
+        // Skin Center and initial character customization dialogs.
+        const uint16_t dialog_offsets[] = { 0x1E0, 0x178 };
+     
+        for (uint16_t offset : dialog_offsets) {
+            const uint64_t dialog = r_u64(global_model + offset);
+     
+            const uint64_t scene =
+                u_is(dialog, "SkinCenterDialogModel")
+                    ? r_u64(dialog + 0x30)
+                    : 0;
+     
+            const uint64_t temporary =
+                u_is(scene, "SkinCenterSceneModel")
+                    ? r_u64(scene + 0x38)
+                    : 0;
+     
+            const uint64_t character =
+                u_is(temporary, "SkinCenterTemporaryModel")
+                    ? r_u64(temporary + 0x10)
+                    : 0;
+     
+            if (!u_is(character, "CharacterTemporaryModel"))
+                continue;
+     
+            if (!require_active || (r_u32(character + 0x10) & 1u))
+                return character;
+        }
+     
+        return 0;
+    }
+     
+    static bool skin_read_customization_data(
+        uint64_t battle_character,
+        uint64_t* output
+    ) {
+        if (!output || !u_is(battle_character, "BattleCharacterModel"))
+            return false;
+     
+        const uint64_t model = r_u64(battle_character + 0x230);
+     
+        const uint64_t data =
+            u_is(model, "CustomizationModel")
+                ? r_u64(model + 0x10)
+                : 0;
+     
+        if (!u_is(data, "CustomizationData"))
+            return false;
+     
+        *output = data;
+        return true;
+    }
+     
+    static int skin_detect_female(
+        uint64_t customization_data,
+        bool& known
+    ) {
+        known = false;
+        uint64_t [removed] = 0;
+     
+        if (u_is(customization_data, "CustomizationData")) {
+            const uint64_t primitive =
+                r_u64(customization_data + 0x20);
+     
+            [removed] = sane_ptr(primitive)
+                ? r_u64(primitive + 0x18)
+                : 0;
+        }
+     
+        if (!u_is([removed], "CharacterSexDescription")) {
+            const uint64_t temporary =
+                skin_character_temporary(false);
+     
+            const uint64_t value =
+                u_is(temporary, "CharacterTemporaryModel")
+                    ? r_u64(temporary + 0x28)
+                    : 0;
+     
+            [removed] = sane_ptr(value) ? r_u64(value + 0x18) : 0;
+        }
+     
+        if (!u_is([removed], "CharacterSexDescription"))
+            return 0;
+     
+        known = true;
+        return r_u32([removed] + 0x18) == 1 ? 1 : 0;
+    }
+
+Code:
+
+    static uint64_t skin_local_view_updater(
+        const char* wanted =
+            "CharacterCustomizationLoadingModelUpdater"
+    ) {
+        if (!u_is(g_beu, "BattleEntitiesUpdater") || g_local_eid < 0)
+            return 0;
+     
+        const uint64_t dictionary = r_u64(g_beu + 0x38);
+        const uint64_t entries =
+            sane_ptr(dictionary) ? r_u64(dictionary + 0x18) : 0;
+     
+        const int32_t capacity =
+            sane_ptr(entries)
+                ? static_cast<int32_t>(r_u32(entries + 0x18))
+                : 0;
+     
+        if (capacity <= 0 || capacity > 512)
+            return 0;
+     
+        std::vector<uint8_t> rows(
+            static_cast<size_t>(capacity) * 0x18
+        );
+     
+        if (!rr::rd(
+                g_pid,
+                entries + 0x20,
+                rows.data(),
+                rows.size()))
+            return 0;
+     
+        uint64_t view_root = 0;
+     
+        for (int32_t i = 0; i < capacity; ++i) {
+            const uint8_t* row =
+                rows.data() + static_cast<size_t>(i) * 0x18;
+     
+            int32_t key = -1;
+            uint64_t value = 0;
+     
+            memcpy(&key, row + 0x08, sizeof(key));
+            memcpy(&value, row + 0x10, sizeof(value));
+     
+            if (key != g_local_eid)
+                continue;
+     
+            if (u_is(value, "PlayerEntityViewUpdater"))
+                view_root = r_u64(value + 0x18);
+            else if (u_is(value, "PlayerSexEntityViewUpdater"))
+                view_root = r_u64(value + 0xF0);
+            else if (u_is(value, "BattleCharacterEntityViewUpdater"))
+                view_root = r_u64(value + 0x10);
+     
+            break;
+        }
+     
+        if (!sane_ptr(view_root))
+            return 0;
+     
+        int budget = 768;
+        return find_composite_updater(
+            view_root,
+            wanted,
+            10,
+            budget
+        );
+    }
+
+Code:
+
+    static bool skin_enum_matches(
+        uint64_t enumeration,
+        const char* expected_type
+    ) {
+        const uint64_t list =
+            sane_ptr(enumeration) ? r_u64(enumeration + 0x10) : 0;
+     
+        const uint64_t items =
+            sane_ptr(list) ? r_u64(list + 0x10) : 0;
+     
+        const int32_t count =
+            sane_ptr(list)
+                ? static_cast<int32_t>(r_u32(list + 0x18))
+                : 0;
+     
+        const int32_t capacity =
+            sane_ptr(items)
+                ? static_cast<int32_t>(r_u32(items + 0x18))
+                : 0;
+     
+        if (count <= 0 || count > 1024 ||
+            capacity < count || capacity > 4096)
+            return false;
+     
+        const int32_t probe_count = (std::min)(count, 16);
+     
+        for (int32_t i = 0; i < probe_count; ++i) {
+            const uint64_t description =
+                r_u64(items + 0x20 + static_cast<uint64_t>(i) * 8);
+     
+            if (u_is(description, expected_type))
+                return true;
+        }
+     
+        return false;
+    }
+     
+    static uint64_t skin_enum_from_typeinfo(
+        uint64_t klass,
+        const char* expected_type
+    ) {
+        if (!sane_ptr(klass))
+            return 0;
+     
+        // Known IL2CPP class layouts encountered in this build.
+        const uint16_t static_field_offsets[] = {
+            0xB8, 0xB0, 0xC0, 0xA8, 0xC8
+        };
+     
+        for (uint16_t class_offset : static_field_offsets) {
+            const uint64_t statics = r_u64(klass + class_offset);
+     
+            if (!sane_ptr(statics))
+                continue;
+     
+            if (skin_enum_matches(statics, expected_type))
+                return statics;
+     
+            for (uint16_t field = 0; field <= 0x80; field += 8) {
+                const uint64_t candidate = r_u64(statics + field);
+     
+                if (skin_enum_matches(candidate, expected_type))
+                    return candidate;
+            }
+        }
+     
+        return 0;
+    }
+     
+    static uint64_t skin_weapon_gameplay_enum() {
+        const uint64_t game_models_class =
+            r_u64(g_ga + 0x81B8870);
+     
+        char class_name[64] = {};
+     
+        if (!sane_ptr(game_models_class) ||
+            !u_class_name(game_models_class, class_name, sizeof(class_name)) ||
+            strcmp(class_name, "GameModels"))
+            return 0;
+     
+        const uint64_t statics =
+            r_u64(game_models_class + 0xB8);
+     
+        const uint64_t references =
+            sane_ptr(statics) ? r_u64(statics) : 0;
+     
+        if (!u_is(references, "References"))
+            return 0;
+     
+        const uint64_t enumeration =
+            r_u64(references + 0xAD8);
+     
+        return skin_enum_matches(
+            enumeration,
+            "WeaponSkinDescription"
+        ) ? enumeration : 0;
+    }
+
+Code:
+
+    static std::shared_ptr<const SkinCatalog>
+    build_skin_catalog(int category, int female) {
+        if (category < 0 || category >= SKIN_CATEGORY_COUNT)
+            return {};
+     
+        const SkinCategorySpec& spec = SKIN_CATEGORIES[category];
+     
+        const char* expected =
+            female ? spec.female_type : spec.male_type;
+     
+        const uint16_t temporary_offset =
+            female
+                ? spec.female_temporary_offset
+                : spec.male_temporary_offset;
+     
+        const uint64_t typeinfo_rva =
+            female
+                ? spec.female_typeinfo_rva
+                : spec.male_typeinfo_rva;
+     
+        uint64_t enumeration = 0;
+     
+        if (category == SKIN_WEAPON)
+            enumeration = skin_weapon_gameplay_enum();
+     
+        const uint64_t temporary =
+            skin_character_temporary(false);
+     
+        // Prefer the live enum already referenced by CharacterTemporaryModel.
+        if (!enumeration && temporary && temporary_offset) {
+            const uint64_t primitive =
+                r_u64(temporary + temporary_offset);
+     
+            enumeration =
+                sane_ptr(primitive)
+                    ? r_u64(primitive + 0x10)
+                    : 0;
+        }
+     
+        // Fall back to the category's TypeInfo.
+        if (!skin_enum_matches(enumeration, expected)) {
+            const uint64_t klass =
+                r_u64(g_ga + typeinfo_rva);
+     
+            enumeration =
+                skin_enum_from_typeinfo(klass, expected);
+        }
+     
+        if (!skin_enum_matches(enumeration, expected))
+            return {};
+     
+        const uint64_t list = r_u64(enumeration + 0x10);
+        const uint64_t items =
+            sane_ptr(list) ? r_u64(list + 0x10) : 0;
+     
+        const int32_t count =
+            sane_ptr(list)
+                ? static_cast<int32_t>(r_u32(list + 0x18))
+                : 0;
+     
+        if (!sane_ptr(items) || count <= 0 || count > 512)
+            return {};
+     
+        std::vector<uint64_t> descriptions(
+            static_cast<size_t>(count)
+        );
+     
+        if (!rr::rd(
+                g_pid,
+                items + 0x20,
+                descriptions.data(),
+                descriptions.size() * sizeof(uint64_t)))
+            return {};
+     
+        auto catalog = std::make_shared<SkinCatalog>();
+     
+        catalog->enum_object = enumeration;
+        catalog->category = category;
+        catalog->female = female;
+        catalog->entries.reserve(descriptions.size());
+     
+        for (uint64_t description : descriptions) {
+            if (!u_is(description, expected))
+                continue;
+     
+            SkinCatalogEntry entry;
+            entry.description = description;
+     
+            if (!managed_id_string(
+                    description,
+                    entry.id,
+                    sizeof(entry.id)))
+                continue;
+     
+            catalog->entries.push_back(entry);
+        }
+     
+        std::stable_sort(
+            catalog->entries.begin(),
+            catalog->entries.end(),
+            [](const SkinCatalogEntry& a,
+               const SkinCatalogEntry& b) {
+                return _stricmp(a.id, b.id) < 0;
+            }
+        );
+     
+        return catalog->entries.empty() ? nullptr : catalog;
+    }
+
+Code:
+
+    struct CharacterSkinState {
+        uint64_t bound_updater = 0;
+        uint64_t original_model = 0;
+        uint64_t original_version = 0;
+     
+        uint64_t mask_visibility_model = 0;
+        uint8_t mask_visibility_original = 0;
+     
+        bool redirected = false;
+        bool mask_visibility_forced = false;
+    };
+     
+    static bool apply_character_skin(
+        CharacterSkinState& state,
+        int category,
+        int female,
+        uint64_t selected
+    ) {
+        if (category < 0 || category >= SKIN_WEAPON)
+            return false;
+     
+        const SkinCategorySpec& spec =
+            SKIN_CATEGORIES[category];
+     
+        const char* expected =
+            female ? spec.female_type : spec.male_type;
+     
+        if (!u_is(selected, expected))
+            return false;
+     
+        const uint64_t temporary =
+            skin_character_temporary(false);
+     
+        if (!u_is(temporary, "CharacterTemporaryModel"))
+            return false;
+     
+        const uint64_t version_model =
+            r_u64(temporary + 0x20);
+     
+        if (!u_is(
+                version_model,
+                "CharacterTemporaryVersionModel"))
+            return false;
+     
+        const uint16_t value_offset =
+            female
+                ? spec.female_temporary_offset
+                : spec.male_temporary_offset;
+     
+        const uint64_t value =
+            value_offset ? r_u64(temporary + value_offset) : 0;
+     
+        if (!sane_ptr(value))
+            return false;
+     
+        uint64_t updater = state.bound_updater;
+     
+        if (!u_is(
+                updater,
+                "CharacterCustomizationLoadingModelUpdater")) {
+            updater = skin_local_view_updater();
+        }
+     
+        if (!u_is(
+                updater,
+                "CharacterCustomizationLoadingModelUpdater"))
+            return false;
+     
+        if (state.bound_updater != updater) {
+            state.bound_updater = updater;
+            state.original_model = r_u64(updater + 0x18);
+            state.original_version = r_u64(updater + 0x20);
+            state.redirected = false;
+        }
+     
+        bool success = true;
+     
+        if (r_u64(updater + 0x18) != temporary) {
+            success = rr::wr(
+                g_pid,
+                updater + 0x18,
+                &temporary,
+                sizeof(temporary)
+            );
+        }
+     
+        if (success && r_u64(updater + 0x20) != version_model) {
+            success = rr::wr(
+                g_pid,
+                updater + 0x20,
+                &version_model,
+                sizeof(version_model)
+            );
+        }
+     
+        state.redirected = success;
+     
+        if (!success)
+            return false;
+     
+        if (category == SKIN_HAIR_COLOR) {
+            // Hair color is referenced by multiple color fields.
+            const uint16_t male_offsets[] = {
+                0x50, 0x58, 0x60, 0x68, 0x70
+            };
+     
+            const uint16_t female_offsets[] = {
+                0xC8, 0xD0, 0xD8
+            };
+     
+            const uint16_t* offsets =
+                female ? female_offsets : male_offsets;
+     
+            const int count = female ? 3 : 5;
+     
+            for (int i = 0; i < count; ++i) {
+                const uint64_t primitive =
+                    r_u64(temporary + offsets[i]);
+     
+                if (!sane_ptr(primitive) ||
+                    !rr::wr(
+                        g_pid,
+                        primitive + 0x18,
+                        &selected,
+                        sizeof(selected)))
+                    return false;
+            }
+        } else if (category == SKIN_MASK) {
+            // Male and female mask slots use the same enum.
+            const uint16_t mask_offsets[] = {
+                0x88, 0xF0
+            };
+     
+            for (uint16_t offset : mask_offsets) {
+                const uint64_t primitive =
+                    r_u64(temporary + offset);
+     
+                if (sane_ptr(primitive) &&
+                    r_u64(primitive + 0x18) != selected) {
+                    if (!rr::wr(
+                            g_pid,
+                            primitive + 0x18,
+                            &selected,
+                            sizeof(selected)))
+                        return false;
+                }
+            }
+     
+            // A separate bit controls whether the loaded mask is rendered.
+            const uint64_t visibility_model =
+                r_u64(updater + 0x10);
+     
+            if (u_is(
+                    visibility_model,
+                    "CharacterCustomizationModel")) {
+                if (state.mask_visibility_model != visibility_model) {
+                    state.mask_visibility_model = visibility_model;
+     
+                    rr::rd(
+                        g_pid,
+                        visibility_model + 0x12,
+                        &state.mask_visibility_original,
+                        sizeof(uint8_t)
+                    );
+     
+                    state.mask_visibility_forced = true;
+                }
+     
+                const uint8_t visible = 1;
+     
+                if (!rr::wr(
+                        g_pid,
+                        visibility_model + 0x12,
+                        &visible,
+                        sizeof(visible)))
+                    return false;
+            }
+        } else {
+            if (!rr::wr(
+                    g_pid,
+                    value + 0x18,
+                    &selected,
+                    sizeof(selected)))
+                return false;
+        }
+     
+        // Incrementing the version tells the normal renderer to rebuild.
+        int32_t version =
+            static_cast<int32_t>(r_u32(version_model + 0x10));
+     
+        version = version == INT_MAX ? 0 : version + 1;
+     
+        return rr::wr(
+            g_pid,
+            version_model + 0x10,
+            &version,
+            sizeof(version)
+        );
+    }
+     
+    static void restore_character_skin(
+        CharacterSkinState& state
+    ) {
+        if (state.mask_visibility_forced &&
+            sane_ptr(state.mask_visibility_model)) {
+            rr::wr(
+                g_pid,
+                state.mask_visibility_model + 0x12,
+                &state.mask_visibility_original,
+                sizeof(state.mask_visibility_original)
+            );
+        }
+     
+        if (state.redirected &&
+            u_is(
+                state.bound_updater,
+                "CharacterCustomizationLoadingModelUpdater")) {
+            rr::wr(
+                g_pid,
+                state.bound_updater + 0x18,
+                &state.original_model,
+                sizeof(state.original_model)
+            );
+     
+            rr::wr(
+                g_pid,
+                state.bound_updater + 0x20,
+                &state.original_version,
+                sizeof(state.original_version)
+            );
+        }
+     
+        state = {};
+    }
+
+Code:
+
+    static bool same_weapon_family(
+        uint64_t first,
+        uint64_t second
+    ) {
+        char first_id[96] = {};
+        char second_id[96] = {};
+     
+        if (!managed_id_string(first, first_id, sizeof(first_id)) ||
+            !managed_id_string(second, second_id, sizeof(second_id)))
+            return false;
+     
+        const char* first_suffix = strstr(first_id, "_s_");
+        const char* second_suffix = strstr(second_id, "_s_");
+     
+        if (!first_suffix || !second_suffix)
+            return false;
+     
+        const size_t first_length =
+            static_cast<size_t>(first_suffix - first_id);
+     
+        const size_t second_length =
+            static_cast<size_t>(second_suffix - second_id);
+     
+        return first_length == second_length &&
+               !_strnicmp(first_id, second_id, first_length);
+    }
+     
+    static std::string current_weapon_prefix() {
+        if (!u_is(g_local_bcm, "BattleCharacterModel"))
+            return {};
+     
+        const uint64_t weapon_model =
+            r_u64(g_local_bcm + 0x308);
+     
+        const uint64_t primitive =
+            sane_ptr(weapon_model)
+                ? r_u64(weapon_model + 0x10)
+                : 0;
+     
+        const uint64_t skin =
+            sane_ptr(primitive)
+                ? r_u64(primitive + 0x18)
+                : 0;
+     
+        if (!u_is(skin, "WeaponSkinDescription"))
+            return {};
+     
+        char id[96] = {};
+     
+        if (!managed_id_string(skin, id, sizeof(id)))
+            return {};
+     
+        char* suffix = strstr(id, "_s_");
+     
+        if (!suffix || suffix == id)
+            return {};
+     
+        *suffix = '\0';
+     
+        std::string prefix = id;
+     
+        for (char& character : prefix)
+            character = static_cast<char>(
+                tolower(static_cast<unsigned char>(character))
+            );
+     
+        return prefix;
+    }
+
+Code:
+
+    struct WeaponSkinState {
+        uint64_t updater = 0;
+     
+        uint64_t source_value_address = 0;
+        uint64_t selected_map_address = 0;
+     
+        uint64_t default_skin = 0;
+        uint64_t default_modification = 0;
+        uint64_t custom_modification = 0;
+        uint64_t latched_view = 0;
+     
+        uint64_t selected_map_original = 0;
+        uint64_t active_selection = 0;
+     
+        DWORD deadline = 0;
+        int stage = 0;
+     
+        bool map_redirected = false;
+    };
+     
+    /*
+        Project-specific resolver.
+     
+        This walks:
+          BattleCharacterModel
+            -> PlayerBattleModel
+            -> WeaponSkinsModel
+            -> Data
+            -> SelectedSkins map/list
+     
+        It returns the address of the WeaponSkinDescription pointer for the
+        selected skin's WeaponBaseDescription.
+    */
+    uint64_t selected_weapon_map_value_address(
+        uint64_t local_bcm,
+        uint64_t selected_skin
+    );
+     
+    static bool update_weapon_skin(
+        WeaponSkinState& state,
+        uint64_t selected_skin
+    ) {
+        if (!u_is(g_local_bcm, "BattleCharacterModel") ||
+            !u_is(selected_skin, "WeaponSkinDescription"))
+            return false;
+     
+        const uint64_t weapon_model =
+            r_u64(g_local_bcm + 0x308);
+     
+        const uint64_t source_primitive =
+            sane_ptr(weapon_model)
+                ? r_u64(weapon_model + 0x10)
+                : 0;
+     
+        const uint64_t source_address =
+            sane_ptr(source_primitive)
+                ? source_primitive + 0x18
+                : 0;
+     
+        const uint64_t current_skin =
+            sane_ptr(source_address)
+                ? r_u64(source_address)
+                : 0;
+     
+        if (!same_weapon_family(current_skin, selected_skin))
+            return false;
+     
+        if (!u_is(
+                state.updater,
+                "CharacterSelectedWeaponViewUpdater") ||
+            r_u64(state.updater + 0x48) != g_local_bcm) {
+            state.updater = skin_local_view_updater(
+                "CharacterSelectedWeaponViewUpdater"
+            );
+        }
+     
+        if (!u_is(
+                state.updater,
+                "CharacterSelectedWeaponViewUpdater"))
+            return false;
+     
+        if (state.active_selection != selected_skin ||
+            state.source_value_address != source_address) {
+            state = {};
+            state.updater = skin_local_view_updater(
+                "CharacterSelectedWeaponViewUpdater"
+            );
+            state.active_selection = selected_skin;
+            state.source_value_address = source_address;
+        }
+     
+        const uint64_t map_address =
+            selected_weapon_map_value_address(
+                g_local_bcm,
+                selected_skin
+            );
+     
+        if (map_address != state.selected_map_address) {
+            if (state.map_redirected &&
+                sane_ptr(state.selected_map_address)) {
+                rr::wr(
+                    g_pid,
+                    state.selected_map_address,
+                    &state.selected_map_original,
+                    sizeof(state.selected_map_original)
+                );
+            }
+     
+            state.selected_map_address = map_address;
+            state.selected_map_original =
+                sane_ptr(map_address) ? r_u64(map_address) : 0;
+            state.map_redirected = sane_ptr(map_address);
+        }
+     
+        if (!state.map_redirected)
+            return false;
+     
+        // Keep the game's selected-skin map consistent.
+        if (r_u64(state.selected_map_address) != selected_skin) {
+            rr::wr(
+                g_pid,
+                state.selected_map_address,
+                &selected_skin,
+                sizeof(selected_skin)
+            );
+        }
+     
+        const uint64_t selected_weapon_model =
+            r_u64(state.updater + 0x90);
+     
+        const uint64_t current_view =
+            sane_ptr(selected_weapon_model)
+                ? r_u64(selected_weapon_model + 0x40)
+                : 0;
+     
+        const uint64_t modification =
+            r_u64(state.updater + 0xB8);
+     
+        if (state.stage == 0) {
+            if (!u_is(
+                    modification,
+                    "BattleWeaponSkinModificationDescription") ||
+                !sane_ptr(current_view))
+                return false;
+     
+            state.default_skin = current_skin;
+            state.default_modification = modification;
+            state.latched_view = current_view;
+     
+            // One-shot request: let the game's updater build the custom view.
+            if (rr::wr(
+                    g_pid,
+                    source_address,
+                    &selected_skin,
+                    sizeof(selected_skin))) {
+                state.deadline = GetTickCount() + 1500;
+                state.stage = 1;
+            }
+     
+            return false;
+        }
+     
+        if (state.stage == 1) {
+            const bool custom_ready =
+                u_is(
+                    modification,
+                    "BattleWeaponSkinModificationDescription") &&
+                modification != state.default_modification &&
+                sane_ptr(current_view);
+     
+            if (custom_ready) {
+                state.custom_modification = modification;
+                state.latched_view = current_view;
+     
+                // Pause this updater only while reconciling its pointers.
+                const uint8_t loading = 1;
+                const uint8_t idle = 0;
+     
+                rr::wr(
+                    g_pid,
+                    state.updater + 0xB0,
+                    &loading,
+                    sizeof(loading)
+                );
+     
+                rr::wr(
+                    g_pid,
+                    source_address,
+                    &state.default_skin,
+                    sizeof(state.default_skin)
+                );
+     
+                rr::wr(
+                    g_pid,
+                    state.updater + 0xB8,
+                    &state.default_modification,
+                    sizeof(state.default_modification)
+                );
+     
+                rr::wr(
+                    g_pid,
+                    state.updater + 0xB0,
+                    &idle,
+                    sizeof(idle)
+                );
+     
+                state.stage = 2;
+                return true;
+            }
+     
+            if (static_cast<LONG>(
+                    GetTickCount() - state.deadline) >= 0) {
+                rr::wr(
+                    g_pid,
+                    source_address,
+                    &state.default_skin,
+                    sizeof(state.default_skin)
+                );
+     
+                state.stage = 0;
+            }
+     
+            return false;
+        }
+     
+        // The custom CharacterWeaponView is already built and latched.
+        if (state.stage == 2) {
+            if (!sane_ptr(current_view) ||
+                current_view != state.latched_view) {
+                state.stage = 0;
+                return false;
+            }
+     
+            return true;
+        }
+     
+        return false;
+    }
+     
+    static void restore_weapon_skin(WeaponSkinState& state) {
+        if (state.stage == 1 &&
+            sane_ptr(state.source_value_address) &&
+            u_is(state.default_skin, "WeaponSkinDescription")) {
+            rr::wr(
+                g_pid,
+                state.source_value_address,
+                &state.default_skin,
+                sizeof(state.default_skin)
+            );
+        }
+     
+        if (state.stage == 2 &&
+            u_is(
+                state.updater,
+                "CharacterSelectedWeaponViewUpdater") &&
+            u_is(
+                state.custom_modification,
+                "BattleWeaponSkinModificationDescription")) {
+            rr::wr(
+                g_pid,
+                state.updater + 0xB8,
+                &state.custom_modification,
+                sizeof(state.custom_modification)
+            );
+        }
+     
+        if (state.map_redirected &&
+            sane_ptr(state.selected_map_address)) {
+            rr::wr(
+                g_pid,
+                state.selected_map_address,
+                &state.selected_map_original,
+                sizeof(state.selected_map_original)
+            );
+        }
+     
+        state = {};
+    }
+

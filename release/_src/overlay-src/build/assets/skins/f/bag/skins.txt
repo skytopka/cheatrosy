@@ -1,0 +1,38 @@
+# Auto-generated from Nov 20, 2026 Rob Run IL2CPP dump & Sprite assets
+# Format: <png_filename> = <internal_id>
+# Classic Sporty (field=Bag1Type1Paint1, offset=0x8)
+f_bag_1_type_1_paint_1.png = Bag1Type1Paint1
+# Orange Sporty (field=Bag7Type1Paint1, offset=0x48)
+f_bag_7_type_1_paint_1.png = Bag7Type1Paint1
+# Tactics Sporty (field=Bag7Type1Paint2, offset=0x50)
+f_bag_7_type_1_paint_2.png = Bag7Type1Paint2
+# Edges Sporty (field=Bag7Type1Paint3, offset=0x58)
+f_bag_7_type_1_paint_3.png = Bag7Type1Paint3
+# Crocodile Premium (field=Bag9Type1Paint1, offset=0x68)
+f_bag_9_type_1_paint_1.png = Bag9Type1Paint1
+# Lady Urban (field=Bag12Type1Paint1, offset=0x88)
+f_bag_12_type_1_paint_1.png = Bag12Type1Paint1
+# Red Demon (field=Bag13Type1Paint1, offset=0x90)
+f_bag_13_type_1_paint_1.png = Bag13Type1Paint1
+# Brown Demon (field=Bag13Type2Paint1, offset=0x98)
+f_bag_13_type_2_paint_1.png = Bag13Type2Paint1
+# Black Urban (field=Bag14Type1Paint1, offset=0xA0)
+f_bag_14_type_1_paint_1.png = Bag14Type1Paint1
+# DANGER Chemical (field=Bag15Type1Paint1, offset=0xB0)
+f_bag_15_type_1_paint_1.png = Bag15Type1Paint1
+# MATRIX Chemical (field=Bag15Type1Paint2, offset=0xB8)
+f_bag_15_type_1_paint_2.png = Bag15Type1Paint2
+# Independence (field=Bag18Type1Paint1, offset=0xE0)
+f_bag_18_type_1_paint_1.png = Bag18Type1Paint1
+# Red Hill (field=Bag18Type1Paint2, offset=0xE8)
+f_bag_18_type_1_paint_2.png = Bag18Type1Paint2
+# Duffel (field=Bag21Type1Paint1, offset=0x100)
+f_bag_21_type_1_paint_1.png = Bag21Type1Paint1
+# Leopard (field=Bag23Type1Paint1, offset=0x118)
+f_bag_23_type_1_paint_1.png = Bag23Type1Paint1
+# Klain (field=Bag26Type1Paint1, offset=0x130)
+f_bag_26_type_1_paint_1.png = Bag26Type1Paint1
+# Extreme (field=Bag32Type1Paint1, offset=0x168)
+f_bag_32_type_1_paint_1.png = Bag32Type1Paint1
+# Fluffy Street [NEW] (field=Bag33Type1Paint1, offset=0x170)
+f_bag_33_type_1_paint_1.png = Bag33Type1Paint1

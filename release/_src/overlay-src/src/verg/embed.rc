@@ -1,0 +1,18 @@
+#include <winres.h>
+#include "embed.h"
+
+IDR_PREVIEW_BIN RCDATA "embed-pack\\preview.bin"
+IDR_TEX_BODY    RCDATA "embed-pack\\body.png"
+IDR_TEX_COAT    RCDATA "embed-pack\\coat.png"
+IDR_TEX_HAIR    RCDATA "embed-pack\\hair.png"
+IDR_TEX_FACE    RCDATA "embed-pack\\face.png"
+IDR_TEX_SHADOW  RCDATA "embed-pack\\shadow.png"
+IDR_TEX_EYE     RCDATA "embed-pack\\eye.png"
+IDR_TEX_GLASS   RCDATA "embed-pack\\glass.png"
+IDR_TEX_AXE     RCDATA "embed-pack\\axe.png"
+IDR_TEX_BLADE   RCDATA "embed-pack\\blade.png"
+IDR_FONT_ESP    RCDATA "embed-pack\\verdanab.ttf"
+IDR_FONT_LOOT   RCDATA "embed-pack\\fs-tahoma-8px.otf"
+IDR_FONT_UI     RCDATA "embed-pack\\geist.ttf"
+IDR_FONT_ICON   RCDATA "embed-pack\\lazyicons.ttf"
+IDR_TEX_LOGO    RCDATA "embed-pack\\verg_logo.png"

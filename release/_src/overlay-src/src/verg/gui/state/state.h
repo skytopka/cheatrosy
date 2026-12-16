@@ -1,0 +1,57 @@
+#pragma once
+#include "imgui.h"
+
+extern ImU32 ui_top;
+extern ImU32 ui_bot;
+extern ImU32 ui_accent;
+extern ImU32 ui_face;
+extern ImU32 ui_text;
+extern ImU32 ui_muted;
+extern ImU32 ui_hover;
+extern ImU32 ui_held;
+extern int ui_plain;
+void ui_set(int i);
+
+extern int col_of[5][6];
+extern int row_of[5][6];
+extern int s_page;
+extern int drag;
+extern int link_to;
+extern int link_under;
+extern int link_side;
+extern float drag_x;
+extern float drag_y;
+extern float grab_x;
+extern float grab_y;
+extern float ax[6];
+extern float ay[6];
+extern float aw;
+extern int ax_seen;
+extern int aw_seen;
+extern int pos_x[6];
+extern int pos_y[6];
+extern int link_col;
+extern int s_left;
+extern int s_gap;
+extern int s_w;
+extern int s_colw[4];
+extern int s_count;
+extern int s_top;
+extern bool move_childs;
+extern int slider_v;
+extern ImGuiKey bind_key;
+extern int bind_mode;
+extern float menu_x;
+extern float menu_y;
+extern float menu_w;
+extern float menu_h;
+extern int menu_on;
+extern int secs;
+extern int style_i;
+extern int g_menu_key;
+extern float g_kb_x;
+extern float g_kb_y;
+extern int g_kb_on;
+extern int g_kb_show;
+extern float g_radar_x;
+extern float g_radar_y;

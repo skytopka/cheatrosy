@@ -1,0 +1,32 @@
+# Auto-generated from Nov 20, 2026 Rob Run IL2CPP dump & Sprite assets
+# Format: <png_filename> = <internal_id>
+# RIP (field=Keychain4Paint1, offset=0x28)
+keychain_4_paint_1.png = Keychain4Paint1
+# Like (field=Keychain15Paint1, offset=0x78)
+keychain_15_paint_1.png = Keychain15Paint1
+# Peace (field=Keychain16Paint1, offset=0x80)
+keychain_16_paint_1.png = Keychain16Paint1
+# Heart (field=Keychain17Paint1, offset=0x88)
+keychain_17_paint_1.png = Keychain17Paint1
+# Alien (field=Keychain19Paint1, offset=0x98)
+keychain_19_paint_1.png = Keychain19Paint1
+# Candy (field=Keychain25Paint1, offset=0xD0)
+keychain_25_paint_1.png = Keychain25Paint1
+# Brass Knuckles (field=Keychain29Paint1, offset=0xF0)
+keychain_29_paint_1.png = Keychain29Paint1
+# Flask (field=Keychain39Paint1, offset=0x138)
+keychain_39_paint_1.png = Keychain39Paint1
+# Bullet (field=Keychain42Paint1, offset=0x150)
+keychain_42_paint_1.png = Keychain42Paint1
+# Exhibit (field=Keychain45Paint1, offset=0x168)
+keychain_45_paint_1.png = Keychain45Paint1
+# Meat Grinder (field=Keychain46Paint1, offset=0x170)
+keychain_46_paint_1.png = Keychain46Paint1
+# Canister (field=Keychain47Paint1, offset=0x178)
+keychain_47_paint_1.png = Keychain47Paint1
+# Cellphone (field=Keychain48Paint1, offset=0x180)
+keychain_48_paint_1.png = Keychain48Paint1
+# Whistle (field=Keychain49Paint1, offset=0x188)
+keychain_49_paint_1.png = Keychain49Paint1
+# Little Paw [NEW] (field=Keychain52Paint1, offset=0x198)
+keychain_52_paint_1.png = Keychain52Paint1

@@ -1,0 +1,238 @@
+﻿  Assembling spread-entry\spread_entry.asm...
+  Assembling spread-mul\spread_mul.asm...
+  comm_init.cpp
+  drv_wait.cpp
+  drv_wait_idle.cpp
+  driver_connect.cpp
+  driver_set_target.cpp
+  driver_get_base.cpp
+  driver_read.cpp
+  driver_read_scatter.cpp
+  driver_write.cpp
+  driver_alloc.cpp
+  driver_disconnect.cpp
+  find_game.cpp
+  esp_cache.cpp
+  esp_draw.cpp
+  flag_read.cpp
+  flag_draw.cpp
+  radar_draw.cpp
+  arrow_draw.cpp
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(10,2): error C2065: 'ImDrawList': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(10,14): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(10,19): error C2653: 'ImGui': is not a class or namespace name
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(10,26): error C3861: 'GetBackgroundDrawList': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(11,2): error C2065: 'ImVec2': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(11,9): error C2146: syntax error: missing ';' before identifier 's'
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(11,9): error C2065: 's': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(11,13): error C2653: 'ImGui': is not a class or namespace name
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(11,20): error C3861: 'GetIO': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(17,6): error C2065: 'g_radar_x': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(18,3): error C2065: 'g_radar_x': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(18,15): error C2065: 's': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(19,3): error C2065: 'g_radar_y': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(21,2): error C2065: 'ImVec2': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(21,9): error C2146: syntax error: missing ';' before identifier 'mouse'
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(21,9): error C2065: 'mouse': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(21,17): error C2653: 'ImGui': is not a class or namespace name
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(21,24): error C3861: 'GetIO': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(22,14): error C2653: 'ImGui': is not a class or namespace name
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(22,33): error C2065: 'ImGuiMouseButton_Left': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(22,21): error C3861: 'IsMouseDown': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(23,13): error C2065: 'mouse': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(23,24): error C2065: 'g_radar_x': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(23,37): error C2065: 'mouse': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(23,48): error C2065: 'g_radar_y': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(23,61): error C2065: 'mouse': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(23,72): error C2065: 'g_radar_x': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(23,90): error C2065: 'mouse': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(23,101): error C2065: 'g_radar_y': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(24,6): error C2065: 'menu_on': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(26,13): error C2065: 'mouse': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(26,23): error C2065: 'g_radar_x': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(27,13): error C2065: 'mouse': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(27,23): error C2065: 'g_radar_y': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(30,3): error C2065: 'g_radar_x': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(30,15): error C2065: 'mouse': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(31,3): error C2065: 'g_radar_y': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(31,15): error C2065: 'mouse': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(34,13): error C2065: 'g_radar_x': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(35,13): error C2065: 'g_radar_y': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(38,2): error C2065: 'ImU32': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(38,8): error C2146: syntax error: missing ';' before identifier 'edge'
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(38,8): error C2065: 'edge': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(38,15): error C3861: 'IM_COL32': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(39,2): error C2065: 'ImU32': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(39,8): error C2146: syntax error: missing ';' before identifier 'black'
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(39,8): error C2065: 'black': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(39,16): error C3861: 'IM_COL32': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(40,2): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(40,20): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(40,48): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(40,64): error C3861: 'IM_COL32': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(41,2): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(41,20): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(41,36): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(41,64): error C2065: 'edge': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(42,2): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(42,20): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(42,36): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(42,64): error C2065: 'edge': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(43,2): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(43,20): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(43,36): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(43,64): error C2065: 'edge': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(44,2): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(44,20): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(44,42): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(44,70): error C2065: 'black': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(45,2): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(45,20): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(45,36): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(45,64): error C2065: 'edge': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(46,2): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(46,20): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(46,42): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(46,70): error C2065: 'black': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(90,2): error C2065: 'ImU32': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(90,8): error C2146: syntax error: missing ';' before identifier 'white'
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(90,8): error C2065: 'white': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(90,16): error C3861: 'IM_COL32': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(91,2): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(91,19): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(91,47): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(105,3): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(105,15): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(105,57): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(105,99): error C2065: 'white': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(111,4): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(111,16): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(111,60): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(111,104): error C2065: 'white': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(112,4): error C2065: 'dl': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(112,16): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(112,60): error C3861: 'ImVec2': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(112,104): error C2065: 'white': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(117,2): error C2065: 'ImFont': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(117,10): error C2065: 'font': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(117,17): error C2653: 'ImGui': is not a class or namespace name
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(117,24): error C3861: 'GetFont': identifier not found
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(119,3): error C2065: 'ImU32': undeclared identifier
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(119,9): error C2146: syntax error: missing ';' before identifier 'b'
+C:\Users\1\Desktop\rob rub shi\cheat\radar-draw\radar_draw.cpp(119,9): error C1003: error count exceeds 100; stopping compilation
+  esp_snap_put.cpp
+  esp_cam_put.cpp
+  esp_snap_get.cpp
+  esp_cam_get.cpp
+  cam_fresh.cpp
+  offsets_load.cpp
+  cfg_io.cpp
+  cfg_page.cpp
+  screen_page.cpp
+  esp_project.cpp
+  esp_camera.cpp
+  esp_reader.cpp
+  esp_resolver.cpp
+  dict_find.cpp
+  diag_hitch.cpp
+C:\Users\1\Desktop\rob rub shi\cheat\gui\pages\screen-page\screen_page.cpp(17,16): error C2065: 'g_cfg_rev': undeclared identifier
+  chain_read.cpp
+  unpack_slot.cpp
+  item_desc.cpp
+  item_price.cpp
+  load_loot_font.cpp
+  load_flag_font.cpp
+  world_snap_put.cpp
+  world_snap_get.cpp
+  world_read.cpp
+  place_watch.cpp
+  dict_scan.cpp
+  dict_head.cpp
+  str_read.cpp
+  id_text.cpp
+  inv_open.cpp
+  inv_read.cpp
+  loot_item.cpp
+  world_scan.cpp
+  world_locate.cpp
+  world_state.cpp
+  world_inv.cpp
+  world_publish.cpp
+  world_probe.cpp
+  text_width.cpp
+  price_fmt.cpp
+  world_color.cpp
+  world_interp.cpp
+  world_plan.cpp
+  world_label.cpp
+  world_cfg_def.cpp
+  world_cfg_put.cpp
+  world_cfg_get.cpp
+  aim_write.cpp
+  fly_move.cpp
+  aim_bone.cpp
+  aim_bone_get.cpp
+  aim_part.cpp
+  aim_part_get.cpp
+  spread_pcg.cpp
+  spread_final.cpp
+  spread_read.cpp
+  aim_solve.cpp
+  no_recoil.cpp
+  world_draw.cpp
+  item_icon.cpp
+  game_window.cpp
+  wnd_proc.cpp
+  gui.cpp
+  esp_players.cpp
+  world_objects.cpp
+  world_filters.cpp
+  world_display.cpp
+  aim_tab.cpp
+  preview.cpp
+  state.cpp
+  drag_anim_x.cpp
+  drag_anim_y.cpp
+  apply_link.cpp
+  drag_mouse.cpp
+  drag_order.cpp
+  put_at.cpp
+  resize.cpp
+  take_out.cpp
+  drag_layout.cpp
+  place.cpp
+  esp_window.cpp
+  keybinds.cpp
+  watermark.cpp
+  block.cpp
+  checkbox.cpp
+  outlined.cpp
+  tween.cpp
+  fade_vtx.cpp
+  drop2.cpp
+  color_swatch.cpp
+  color_swatch_u32.cpp
+  slider_int.cpp
+  slider_float.cpp
+  slider_span.cpp
+  check_int.cpp
+  child_fn.cpp
+  row.cpp
+  fill_fn.cpp
+  mix.cpp
+  tabs.cpp
+  run_overlay.cpp
+  dx9_init.cpp
+  dx9_reset.cpp
+  dx9_shutdown.cpp
+  frame_pace.cpp
+  main.cpp
+  add_mem.cpp
+  load_font.cpp
+  imgui.cpp
+  imgui_draw.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  imgui_impl_dx9.cpp
+  imgui_impl_win32.cpp
+  imgui_freetype.cpp

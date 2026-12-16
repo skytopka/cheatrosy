@@ -1,0 +1,60 @@
+# Auto-generated from Nov 20, 2026 Rob Run IL2CPP dump & Sprite assets
+# Format: <png_filename> = <internal_id>
+# Black Ballistic (field=Mask3Type1Paint1, offset=0x48)
+f_mask_3_type_1_paint_1.png = Mask3Type1Paint1
+# Carbon Ballistic (field=Mask3Type1Paint2, offset=0x50)
+f_mask_3_type_1_paint_2.png = Mask3Type1Paint2
+# Flames Welder (field=Mask6Type1Paint2, offset=0x88)
+f_mask_6_type_1_paint_2.png = Mask6Type1Paint2
+# Respirator (field=Mask7Type1Paint1, offset=0xA8)
+f_mask_7_type_1_paint_1.png = Mask7Type1Paint1
+# Biker 'Teeth' (field=Mask9Type1Paint3, offset=0xC0)
+f_mask_9_type_1_paint_3.png = Mask9Type1Paint3
+# Pink Gas Mask (field=Mask10Type1Paint1, offset=0xD0)
+f_mask_10_type_1_paint_1.png = Mask10Type1Paint1
+# Blue Gas Mask (field=Mask10Type1Paint2, offset=0xD8)
+f_mask_10_type_1_paint_2.png = Mask10Type1Paint2
+# Demon (field=Mask11Type1Paint1, offset=0xE0)
+f_mask_11_type_1_paint_1.png = Mask11Type1Paint1
+# Mask 12 (field=Mask12Type1Paint1, offset=0xE8)
+f_mask_12_type_1_paint_1.png = Mask12Type1Paint1
+# Gold Doll (field=Mask13Type1Paint1, offset=0xF0)
+f_mask_13_type_1_paint_1.png = Mask13Type1Paint1
+# Gold Skull (field=Mask15Type1Paint1, offset=0x100)
+f_mask_15_type_1_paint_1.png = Mask15Type1Paint1
+# Green Lover (field=Mask16Type1Paint2, offset=0x110)
+f_mask_16_type_1_paint_2.png = Mask16Type1Paint2
+# Skull Respirator (field=Mask18Type1Paint1, offset=0x120)
+f_mask_18_type_1_paint_1.png = Mask18Type1Paint1
+# Mime Doll (field=Mask19Type1Paint1, offset=0x128)
+f_mask_19_type_1_paint_1.png = Mask19Type1Paint1
+# Pink Biker [NEW] (field=Mask20Type1Paint2, offset=0x138)
+f_mask_20_type_1_paint_2.png = Mask20Type1Paint2
+# Star Horn (field=Mask21Type1Paint1, offset=0x140)
+f_mask_21_type_1_paint_1.png = Mask21Type1Paint1
+# Black Bucket Hat (field=Mask27Type1Paint1, offset=0x198)
+f_mask_27_type_1_paint_1.png = Mask27Type1Paint1
+# Yellow Bucket Hat (field=Mask27Type1Paint2, offset=0x1A0)
+f_mask_27_type_1_paint_2.png = Mask27Type1Paint2
+# Urban Biker (field=Mask28Type1Paint1, offset=0x1B8)
+f_mask_28_type_1_paint_1.png = Mask28Type1Paint1
+# Wild West (field=Mask31Type1Paint1, offset=0x1C8)
+f_mask_31_type_1_paint_1.png = Mask31Type1Paint1
+# Panther (field=Mask33Type1Paint1, offset=0x1D8)
+f_mask_33_type_1_paint_1.png = Mask33Type1Paint1
+# Cap (field=Mask34Type1Paint1, offset=0x1E0)
+f_mask_34_type_1_paint_1.png = Mask34Type1Paint1
+# Fan (field=Mask36Type1Paint1, offset=0x1E8)
+f_mask_36_type_1_paint_1.png = Mask36Type1Paint1
+# Fearsome (field=Mask38Type1Paint1, offset=0x1F8)
+f_mask_38_type_1_paint_1.png = Mask38Type1Paint1
+# Madman (field=Mask38Type1Paint2, offset=0x200)
+f_mask_38_type_1_paint_2.png = Mask38Type1Paint2
+# Silence (field=Mask41Type1Paint1, offset=0x218)
+f_mask_41_type_1_paint_1.png = Mask41Type1Paint1
+# Concrete Gang (field=Mask44Type1Paint1, offset=0x240)
+f_mask_44_type_1_paint_1.png = Mask44Type1Paint1
+# Gray Gang (field=Mask44Type1Paint2, offset=0x248)
+f_mask_44_type_1_paint_2.png = Mask44Type1Paint2
+# Graffiti Gang (field=Mask44Type1Paint3, offset=0x250)
+f_mask_44_type_1_paint_3.png = Mask44Type1Paint3
